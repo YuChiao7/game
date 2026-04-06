@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>接水果遊戲</title>
+
+<style>
+body{
+    text-align:center;
+    background:#87CEEB;
+    font-family:Arial;
+}
+
+canvas{
+    background:#ffffff;
+    border:3px solid black;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍎 接水果遊戲 🍌</h1>
+<p>用滑鼠移動籃子接水果！</p>
+<p>Score: <span id="score">0</span></p>
+
+<canvas id="gameCanvas" width="400" height="500"></canvas>
+
+<script>
+
+const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+
+let basketX = 180;
+let fruitX = Math.random()*360;
+let fruitY = 0;
+
+let score = 0;
+let speed = 3;
+
+canvas.addEventListener("mousemove",function(e){
+    const rect = canvas.getBoundingClientRect();
+    basketX = e.clientX - rect.left - 30;
+});
+
+function drawBasket(){
+    ctx.fillStyle="brown";
+    ctx.fillRect(basketX,460,60,20);
+}
+
+function drawFruit(){
+    ctx.beginPath();
+    ctx.arc(fruitX,fruitY,10,0,Math.PI*2);
+    ctx.fillStyle="red";
+    ctx.fill();
+}
+
+function update(){
+
+    ctx.clearRect(0,0,400,500);
+
+    fruitY += speed;
+
+    if(fruitY>500){
+        fruitY=0;
+        fruitX=Math.random()*360;
+    }
+
+    if(
+        fruitY>450 &&
+        fruitX>basketX &&
+        fruitX<basketX+60
+    ){
+        score++;
+        document.getElementById("score").innerText=score;
+
+        fruitY=0;
+        fruitX=Math.random()*360;
+    }
+
+    drawBasket();
+    drawFruit();
+
+    requestAnimationFrame(update);
+}
+
+update();
+
+</script>
+
+</body>
+</html>
